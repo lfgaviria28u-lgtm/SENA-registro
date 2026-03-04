@@ -6,59 +6,52 @@
   <title>SENA – Registro de Equipos Informáticos</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     html, body {
       width: 100%;
       height: 100%;
-      overflow: hidden;
       background: #061a02;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
     }
-
-    iframe {
-      position: fixed;
-      top: 20px;        /* empuja el contenido hacia abajo para que el header no se corte */
-      left: 0;
-      width: 100%;
-      height: calc(100% + 36px); /* extra para tapar la barra inferior */
-      border: none;
-      display: block;
+    .loader {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
     }
-
-    /* Tapa la franja "Creado con Apps Script" en la parte inferior */
-    #cover-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 36px;
-      background: #061a02;
-      z-index: 9999;
+    svg.emblem { width: 72px; height: 72px; animation: pulse 1.5s ease infinite; }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1);   opacity: 1; }
+      50%       { transform: scale(1.08); opacity: 0.8; }
     }
-
-    /* Tapa el espacio vacío que queda arriba por el top: 20px */
-    #cover-top {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 20px;
-      background: #061a02;
-      z-index: 9999;
+    p {
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #39A900;
     }
   </style>
+  <!-- Redirige automáticamente a la app de Apps Script -->
+  <meta http-equiv="refresh" content="0;url=https://script.google.com/macros/s/AKfycbzbOpKWfRg2Tm2hm_RFHQoBPqucX_8_NcJ6IjlhACrkkjoVb4TIdXRW0716rqMKc3wmCg/exec" />
 </head>
 <body>
-
-  <iframe
-    src="https://script.google.com/macros/s/AKfycbzbOpKWfRg2Tm2hm_RFHQoBPqucX_8_NcJ6IjlhACrkkjoVb4TIdXRW0716rqMKc3wmCg/exec"
-    allowfullscreen>
-  </iframe>
-
-  <!-- Tapa la barra "Creado con Google Apps Script" abajo -->
-  <div id="cover-bar"></div>
-
-  <!-- Tapa el hueco verde arriba causado por el desplazamiento del iframe -->
-  <div id="cover-top"></div>
-
+  <div class="loader">
+    <svg class="emblem" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="48" fill="#39A900"/>
+      <circle cx="50" cy="50" r="42" fill="none" stroke="#fff" stroke-width="2"/>
+      <text x="50" y="44" font-family="Arial Black,sans-serif" font-size="18" font-weight="900"
+            text-anchor="middle" fill="#fff" letter-spacing="1">SENA</text>
+      <line x1="20" y1="52" x2="80" y2="52" stroke="#fff" stroke-width="1.5"/>
+      <text x="50" y="66" font-family="Arial,sans-serif" font-size="5.5"
+            text-anchor="middle" fill="#fff" letter-spacing="0.8">SERVICIO NACIONAL</text>
+      <text x="50" y="74" font-family="Arial,sans-serif" font-size="5.5"
+            text-anchor="middle" fill="#fff" letter-spacing="0.8">DE APRENDIZAJE</text>
+    </svg>
+    <p>Cargando formulario...</p>
+  </div>
 </body>
 </html>
