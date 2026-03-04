@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SENA – Registro de Equipos Informáticos</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #061a02;
+    }
+
+    iframe {
+      position: fixed;
+      top: 20px;        /* empuja el contenido hacia abajo para que el header no se corte */
+      left: 0;
+      width: 100%;
+      height: calc(100% + 36px); /* extra para tapar la barra inferior */
+      border: none;
+      display: block;
+    }
+
+    /* Tapa la franja "Creado con Apps Script" en la parte inferior */
+    #cover-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 36px;
+      background: #061a02;
+      z-index: 9999;
+    }
+
+    /* Tapa el espacio vacío que queda arriba por el top: 20px */
+    #cover-top {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 20px;
+      background: #061a02;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+
+  <iframe
+    src="https://script.google.com/macros/s/AKfycbzbOpKWfRg2Tm2hm_RFHQoBPqucX_8_NcJ6IjlhACrkkjoVb4TIdXRW0716rqMKc3wmCg/exec"
+    allowfullscreen>
+  </iframe>
+
+  <!-- Tapa la barra "Creado con Google Apps Script" abajo -->
+  <div id="cover-bar"></div>
+
+  <!-- Tapa el hueco verde arriba causado por el desplazamiento del iframe -->
+  <div id="cover-top"></div>
+
+</body>
+</html>
